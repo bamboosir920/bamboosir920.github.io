@@ -194,6 +194,10 @@ redirect_from:
 <section class="cv-section" id="service" aria-labelledby="service-title">
   <div class="cv-heading"><h2 id="service-title">📰 Peer Review</h2></div>
   <ul class="review-list" aria-label="Peer review experience">
+    <li><time datetime="2027">2027</time><p><strong>ARR October cycle (NAACL 2027)</strong> Reviewer</p></li>
+    <li><time datetime="2027">2027</time><p><strong>AAAI 2027</strong> Reviewer</p></li>
+    <li><time datetime="2027">2027</time><p><strong>ICASSP 2027</strong> Reviewer</p></li>
+    <li><time datetime="2026">2026</time><p><strong>ICASSP 2026</strong> Reviewer</p></li>
     <li><time datetime="2025">2025</time><p><strong>ICASSP 2025</strong> Reviewer</p></li>
     <li><time datetime="2025">2025</time><p><strong>AAAI 2025</strong> Reviewer</p></li>
     <li><time datetime="2025">2025</time><p><strong>ICML 2025</strong> Reviewer</p></li>
