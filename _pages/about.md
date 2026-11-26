@@ -50,6 +50,7 @@ redirect_from:
   </article>
   <div class="scroll-window news-window" tabindex="0" aria-label="News updates; scroll to read older items">
     <ul class="news-list">
+      <li class="news-list__featured"><time datetime="2026-11-20">2026.11:</time><p><span aria-hidden="true">🎉🎉</span> My <strong class="text-accent">first-author</strong> paper <a href="https://doi.org/10.1093/bioinformatics/btag871" target="_blank" rel="noopener"><strong>SPAMO</strong></a> was accepted by <strong class="text-accent">Bioinformatics</strong> on <strong>20 Nov 2026</strong>!</p></li>
       <li class="news-list__featured"><time datetime="2026-11">2026.11:</time><p><span aria-hidden="true">🎉</span> I joined <strong class="text-accent">ByteDance’s AIDP (AI Data &amp; Security)</strong> team, developing agents to build <strong>AI for Science benchmark datasets</strong> and contributing to <strong>RL post-training</strong>.</p></li>
       <li class="news-list__featured"><time datetime="2026-08">2026.08:</time><p><span aria-hidden="true">🎊🎊</span> <a href="https://ai4nucleome.github.io/BioMaster/" target="_blank" rel="noopener"><strong>BioMaster 2.0</strong></a>, an extensive OpenCode-based refactor, is now online.</p></li>
       <li><time datetime="2026-07">2026.07:</time><p><span aria-hidden="true">🎉🎉</span> <a href="https://doi.org/10.1016/j.patter.2026.101611" target="_blank" rel="noopener"><strong>BioMaster</strong></a> was published in <em>Patterns</em>, a <strong>Cell Press</strong> journal.</p></li>
