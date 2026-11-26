@@ -1,7 +1,7 @@
 ---
 permalink: /
 title: "Houcheng Su — Academic Homepage"
-excerpt: "Ph.D. candidate at HKUST (Guangzhou), expected to graduate in June 2028, working on AI agents, AI for Science, computational genomics, and reliable machine learning."
+excerpt: "Ph.D. candidate at HKUST (Guangzhou), expected to graduate in June 2028, researching Agentic AI for Science: multi-agent scientific workflows, computational genomics, spatial multi-omics, and scientific benchmarks."
 author_profile: true
 redirect_from:
   - /about/
@@ -18,18 +18,22 @@ redirect_from:
   <h2 id="about-title">😊 About Me</h2>
   <p>I am a <strong class="text-accent">Ph.D. Candidate</strong> in <strong>Data Science and Analytics</strong> at the <strong>Hong Kong University of Science and Technology (Guangzhou)</strong>, advised by <a href="https://scholar.google.com/citations?user=1K76SCUAAAAJ" target="_blank" rel="noopener">Prof. Yanlin Zhang</a>. I expect to graduate in <strong class="text-accent">June 2028</strong>.</p>
 
-  <p>My primary research interest is <strong class="text-accent">AI agents for scientific workflows</strong>. I study how agents can plan analyses, use specialist tools, recover from execution errors, preserve intermediate evidence, and produce results that scientists can verify. I also work on <strong>AI for Science</strong>, especially computational genomics and biological foundation models, as well as domain adaptation and reliable machine learning.</p>
+  <p>My research centers on <strong class="text-accent">Agentic AI for Science (AI4S)</strong>. I build <strong>tool-using, multi-agent systems</strong> for scientific analysis, with a focus on planning, execution, debugging, and result verification. My work includes <a href="https://ai4nucleome.github.io/BioMaster/" target="_blank" rel="noopener"><strong>BioMaster</strong></a>, a multi-agent system for automated bioinformatics workflows, and <a href="https://doi.org/10.64898/2026.03.02.709209" target="_blank" rel="noopener"><strong>PopGenAgent</strong></a>, an agent-mediated workflow for population genetics.</p>
+
+  <p>My <strong class="text-accent">AI for Science</strong> research spans <strong>computational genomics, biological foundation models, and spatial multi-omics integration</strong>, including <a href="https://doi.org/10.1093/bioinformatics/btag871" target="_blank" rel="noopener"><strong>SPAMO</strong></a>. I also work on benchmarks for biological sequence understanding, connecting scientific applications with the evaluation of language model capabilities.</p>
+
+  <p>I am also part of <a href="#experience"><strong>ByteDance’s AIDP (AI Data &amp; Security)</strong></a> team, where I develop agents for <strong>AI for Science benchmark dataset construction</strong> and contribute to <strong class="text-accent">reinforcement learning (RL) post-training</strong>.</p>
 
   <p>Previously, I received my M.Sc. in Data Science from the <strong>University of Macau</strong>, where I was advised by <a href="https://scholar.google.com/citations?user=uFUPIekAAAAJ" target="_blank" rel="noopener">Prof. Chi-Man Vong</a>, and my B.Eng. in Computer Science and Technology from <strong>Sichuan Agricultural University</strong>.</p>
 
-  <p class="collaboration-note"><span aria-hidden="true">💬</span> I am always happy to discuss research ideas and potential collaborations. Please feel free to contact me by <a href="mailto:hsu638@connect.hkust-gz.edu.cn">email</a>.</p>
+  <p class="collaboration-note"><span aria-hidden="true">💬</span> I welcome research discussions and collaborations on <strong>scientific agents, AI for Science, and agent evaluation</strong>. Please feel free to contact me by <a href="mailto:hsu638@connect.hkust-gz.edu.cn">email</a>.</p>
 
   <div class="research-focus" aria-label="Research focus">
     <h3>Research Interests</h3>
     <ul>
-      <li><span class="interest-icon" aria-hidden="true">🤖</span><span><strong>Agentic AI:</strong> multi-agent systems, tool use, workflow planning, debugging, and verification.</span></li>
-      <li><span class="interest-icon" aria-hidden="true">🧬</span><span><strong>AI for Science:</strong> computational genomics, biological sequence understanding, and scientific foundation models.</span></li>
-      <li><span class="interest-icon" aria-hidden="true">🛡️</span><span><strong>Reliable Machine Learning:</strong> domain adaptation, domain generalization, test-time learning, and medical vision.</span></li>
+      <li><span class="interest-icon" aria-hidden="true">🤖</span><span><strong>Scientific Agents:</strong> multi-agent collaboration, tool use, workflow planning, execution, debugging, and verification.</span></li>
+      <li><span class="interest-icon" aria-hidden="true">🧬</span><span><strong>AI for Science:</strong> computational genomics, biological foundation models, and spatial multi-omics integration.</span></li>
+      <li><span class="interest-icon" aria-hidden="true">🛡️</span><span><strong>Evaluation &amp; Reliable Learning:</strong> scientific benchmarks, RL post-training, domain adaptation, and domain generalization.</span></li>
     </ul>
   </div>
 </section>
