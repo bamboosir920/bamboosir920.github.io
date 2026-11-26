@@ -27,6 +27,10 @@
 - title: "SPAMO: Spatial Multi-Omics Integration via Dual-Graph Encoding and Neighborhood-Constrained Cross-Modal Fusion"
   authors: "Houcheng Su, Juning Feng, Weicai Long, Yusen Hou, Yanlin Zhang✉"
   venue: "Bioinformatics"
+  ccf:
+    - rank: "A"
+      venue: "Bioinformatics"
+      page: 67
   year: "2026"
   topic: "science"
   label: "AI for Science"
@@ -43,6 +47,10 @@
 - title: "GenomeQA: Benchmarking General Large Language Models for Genome Sequence Understanding"
   authors: "Weicai Long, Yusen Hou, Junning Feng, Houcheng Su, Shuo Yang, Donglin Xie, Yanlin Zhang"
   venue: "ACL"
+  ccf:
+    - rank: "A"
+      venue: "ACL"
+      page: 57
   year: "2026"
   topic: "science"
   label: "AI for Science"
@@ -63,6 +71,10 @@
 - title: "Probability-Guided Contrastive Learning for Long-Tailed Domain Generalization"
   authors: "Mengzhu Wang, Houcheng Su‡, Shanshan Wang, Nan Yin, Long Lan, Liang Yang, Li Shen"
   venue: "IEEE Transactions on Big Data"
+  ccf:
+    - rank: "C"
+      venue: "IEEE Transactions on Big Data"
+      page: 69
   year: "2026"
   topic: "learning"
   label: "Reliable ML"
@@ -76,6 +88,10 @@
 - title: "GraphCL: Graph-based Clustering for Semi-Supervised Medical Image Segmentation"
   authors: "Mengzhu Wang, Houcheng Su‡, Jiao Li, Chuan Li, Nan Yin, Li Shen, Jingcai Guo"
   venue: "ICML"
+  ccf:
+    - rank: "A"
+      venue: "ICML"
+      page: 57
   year: "2025"
   topic: "science"
   label: "AI for Science"
@@ -86,6 +102,15 @@
 - title: "MutBERT: Probabilistic Genome Representation Improves Genomics Foundation Models"
   authors: "Weicai Long, Houcheng Su, Jiaqi Xiong, Yanlin Zhang"
   venue: "Bioinformatics / ISMB"
+  ccf:
+    - rank: "A"
+      venue: "Bioinformatics"
+      label: "Journal"
+      page: 67
+    - rank: "B"
+      venue: "ISMB"
+      label: "ISMB"
+      page: 71
   year: "2025"
   topic: "science"
   label: "AI for Science"
@@ -98,6 +123,10 @@
 - title: "ESBN: Estimation Shift of Batch Normalization for Source-free Universal Domain Adaptation"
   authors: "Jiao Li*, Houcheng Su*, Bingli Wang, Yuandong Min, Mengzhu Wang, Nan Yin, Shanshan Wang, Jingcai Guo"
   venue: "IJCAI"
+  ccf:
+    - rank: "B"
+      venue: "IJCAI"
+      page: 58
   year: "2025"
   topic: "learning"
   label: "Reliable ML"
@@ -108,6 +137,10 @@
 - title: "Towards Fully Test-Time Adaptation via Variance Balancing and Semantic Augmentation"
   authors: "Houcheng Su, Bingli Wang, Daixian Liu, Jiao Li, Chen-Bin Feng, Chi-Man Vong"
   venue: "ICASSP"
+  ccf:
+    - rank: "B"
+      venue: "ICASSP"
+      page: 48
   year: "2025"
   topic: "learning"
   label: "Reliable ML"
@@ -117,6 +150,10 @@
 - title: "Graph Convolutional Mixture-of-Experts Learner Network for Long-Tailed Domain Generalization"
   authors: "Mengzhu Wang, Houcheng Su‡, Sijia Wang, Shanshan Wang, Nan Yin, Li Shen, Long Lan, Liang Yang, Xiaochun Cao"
   venue: "IEEE TCSVT"
+  ccf:
+    - rank: "B"
+      venue: "IEEE TCSVT"
+      page: 45
   year: "2025"
   topic: "learning"
   label: "Reliable ML"
@@ -129,6 +166,10 @@
 - title: "Singular Value Maximization and Suppression: Addressing Imbalanced & Indistinct Classes for Domain Generalization"
   authors: "Bingli Wang, Jiao Li, Daixian Liu, Houcheng Su✉, Yuwei Kang"
   venue: "IJCNN"
+  ccf:
+    - rank: "C"
+      venue: "IJCNN"
+      page: 60
   year: "2025"
   topic: "learning"
   label: "Reliable ML"
@@ -140,6 +181,10 @@
 - title: "Sharpness-Aware Model-Agnostic Long-Tailed Domain Generalization"
   authors: "Houcheng Su, Weihao Luo, Daixian Liu, Mengzhu Wang, Jing Tang, Junyang Chen, Cong Wang, Zhenghan Chen"
   venue: "AAAI"
+  ccf:
+    - rank: "A"
+      venue: "AAAI"
+      page: 57
   year: "2024"
   topic: "learning"
   label: "Reliable ML"

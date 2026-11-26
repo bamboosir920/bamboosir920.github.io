@@ -54,7 +54,7 @@ redirect_from:
   </article>
   <div class="scroll-window news-window" tabindex="0" aria-label="News updates; scroll to read older items">
     <ul class="news-list">
-      <li class="news-list__featured"><time datetime="2026-11-20">2026.11:</time><p><span aria-hidden="true">🎉🎉</span> My <strong class="text-accent">first-author</strong> paper <a href="https://doi.org/10.1093/bioinformatics/btag871" target="_blank" rel="noopener"><strong>SPAMO</strong></a> was accepted by <strong class="text-accent">Bioinformatics</strong> on <strong>20 Nov 2026</strong>!</p></li>
+      <li class="news-list__featured"><time datetime="2026-11-20">2026.11:</time><p><span aria-hidden="true">🎉🎉</span> My <strong class="text-accent">first-author</strong> paper <a href="https://doi.org/10.1093/bioinformatics/btag871" target="_blank" rel="noopener"><strong>SPAMO</strong></a> was accepted by <strong class="text-accent">Bioinformatics</strong> <a class="ccf-badge ccf-badge--a" href="{{ site.ccf_directory.url }}#page=67" target="_blank" rel="noopener" title="Bioinformatics: CCF A — {{ site.ccf_directory.year }} directory, edition {{ site.ccf_directory.edition }}">CCF A</a> on <strong>20 Nov 2026</strong>!</p></li>
       <li class="news-list__featured"><time datetime="2026-11">2026.11:</time><p><span aria-hidden="true">🎉</span> I joined <strong class="text-accent">ByteDance’s AIDP (AI Data &amp; Security)</strong> team, developing agents to build <strong>AI for Science benchmark datasets</strong> and contributing to <strong>RL post-training</strong>.</p></li>
       <li class="news-list__featured"><time datetime="2026-08">2026.08:</time><p><span aria-hidden="true">🎊🎊</span> <a href="https://ai4nucleome.github.io/BioMaster/" target="_blank" rel="noopener"><strong>BioMaster 2.0</strong></a>, an extensive OpenCode-based refactor, is now online.</p></li>
       <li><time datetime="2026-07">2026.07:</time><p><span aria-hidden="true">🎉🎉</span> <a href="https://doi.org/10.1016/j.patter.2026.101611" target="_blank" rel="noopener"><strong>BioMaster</strong></a> was published in <em>Patterns</em>, a <strong>Cell Press</strong> journal.</p></li>
@@ -78,6 +78,8 @@ redirect_from:
     <a href="https://scholar.google.com/citations?user=77x1NdQAAAAJ&hl=en" target="_blank" rel="noopener">Full list on Google Scholar →</a>
   </div>
 
+  <p class="publication-ranking-note">Venue rankings follow the <a href="{{ site.ccf_directory.url }}" target="_blank" rel="noopener">CCF {{ site.ccf_directory.year }} directory (edition {{ site.ccf_directory.edition }})</a>, not the year of publication. Unlisted venues and Findings are not labeled.</p>
+
   <h3 class="publication-group-title"><span>Agentic Systems</span><span class="publication-group-count">{{ agent_papers.size }}</span></h3>
   <div class="scroll-window publication-list publication-list--scroll" tabindex="0" aria-label="Agentic Systems publications">
     {% for paper in agent_papers %}
@@ -86,7 +88,7 @@ redirect_from:
         {% if paper.image %}<img{% if paper.image_fit == "contain" %} class="publication-entry__image--contain"{% endif %} src="{{ paper.image }}" alt="{% if paper.image_alt %}{{ paper.image_alt }}{% else %}Figure for {{ paper.title }}{% endif %}" loading="lazy" decoding="async">{% else %}<span>{{ paper.venue }}</span>{% endif %}
       </a>
       <div class="publication-entry__content">
-        <div class="publication-entry__meta"><span>{{ paper.venue }}</span><span>{{ paper.year }}</span>{% if paper.impact_factor %}<a class="publication-entry__impact" href="{{ paper.impact_url }}" target="_blank" rel="noopener" title="{{ paper.impact_year }} Journal Impact Factor">{{ paper.impact_year }} IF {{ paper.impact_factor }}</a>{% endif %}{% if paper.highlight %}<span class="publication-entry__highlight">{{ paper.highlight }}</span>{% endif %}</div>
+        {% include publication-meta.html %}
         <h4><a href="{{ paper.url }}" target="_blank" rel="noopener">{{ paper.title }}</a></h4>
         <p class="publication-entry__authors">{{ paper.authors | replace: "Houcheng Su", "<strong>Houcheng Su</strong>" }}</p>
         <div class="publication-entry__links"><a href="{{ paper.url }}" target="_blank" rel="noopener">Paper</a>{% if paper.project %}<a href="{{ paper.project }}" target="_blank" rel="noopener">Project</a>{% endif %}{% if paper.code %}<a href="{{ paper.code }}" target="_blank" rel="noopener">Code</a>{% endif %}</div>
@@ -103,7 +105,7 @@ redirect_from:
         {% if paper.image %}<img{% if paper.image_fit == "contain" %} class="publication-entry__image--contain"{% endif %} src="{{ paper.image }}" alt="{% if paper.image_alt %}{{ paper.image_alt }}{% else %}Figure for {{ paper.title }}{% endif %}" loading="lazy" decoding="async">{% else %}<span>{{ paper.venue }}</span>{% endif %}
       </a>
       <div class="publication-entry__content">
-        <div class="publication-entry__meta"><span>{{ paper.venue }}</span><span>{{ paper.year }}</span>{% if paper.impact_factor %}<a class="publication-entry__impact" href="{{ paper.impact_url }}" target="_blank" rel="noopener" title="{{ paper.impact_year }} Journal Impact Factor">{{ paper.impact_year }} IF {{ paper.impact_factor }}</a>{% endif %}{% if paper.highlight %}<span class="publication-entry__highlight">{{ paper.highlight }}</span>{% endif %}</div>
+        {% include publication-meta.html %}
         <h4><a href="{{ paper.url }}" target="_blank" rel="noopener">{{ paper.title }}</a></h4>
         <p class="publication-entry__authors">{{ paper.authors | replace: "Houcheng Su", "<strong>Houcheng Su</strong>" }}</p>
         <div class="publication-entry__links"><a href="{{ paper.url }}" target="_blank" rel="noopener">Paper</a>{% if paper.project %}<a href="{{ paper.project }}" target="_blank" rel="noopener">Project</a>{% endif %}{% if paper.code %}<a href="{{ paper.code }}" target="_blank" rel="noopener">Code</a>{% endif %}</div>
@@ -120,7 +122,7 @@ redirect_from:
         {% if paper.image %}<img{% if paper.image_fit == "contain" %} class="publication-entry__image--contain"{% endif %} src="{{ paper.image }}" alt="{% if paper.image_alt %}{{ paper.image_alt }}{% else %}Figure for {{ paper.title }}{% endif %}" loading="lazy" decoding="async">{% else %}<span>{{ paper.venue }}</span>{% endif %}
       </a>
       <div class="publication-entry__content">
-        <div class="publication-entry__meta"><span>{{ paper.venue }}</span><span>{{ paper.year }}</span>{% if paper.impact_factor %}<a class="publication-entry__impact" href="{{ paper.impact_url }}" target="_blank" rel="noopener" title="{{ paper.impact_year }} Journal Impact Factor">{{ paper.impact_year }} IF {{ paper.impact_factor }}</a>{% endif %}{% if paper.highlight %}<span class="publication-entry__highlight">{{ paper.highlight }}</span>{% endif %}</div>
+        {% include publication-meta.html %}
         <h4><a href="{{ paper.url }}" target="_blank" rel="noopener">{{ paper.title }}</a></h4>
         <p class="publication-entry__authors">{{ paper.authors | replace: "Houcheng Su", "<strong>Houcheng Su</strong>" }}</p>
         <div class="publication-entry__links"><a href="{{ paper.url }}" target="_blank" rel="noopener">Paper</a>{% if paper.project %}<a href="{{ paper.project }}" target="_blank" rel="noopener">Project</a>{% endif %}{% if paper.code %}<a href="{{ paper.code }}" target="_blank" rel="noopener">Code</a>{% endif %}</div>

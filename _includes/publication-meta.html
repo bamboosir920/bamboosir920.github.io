@@ -1,0 +1,13 @@
+<div class="publication-entry__meta">
+  <span>{{ paper.venue }}</span>
+  <span>{{ paper.year }}</span>
+  {% for ranking in paper.ccf %}
+  <a class="ccf-badge ccf-badge--{{ ranking.rank | downcase }}" href="{{ site.ccf_directory.url }}#page={{ ranking.page }}" target="_blank" rel="noopener" title="{{ ranking.venue }}: CCF {{ ranking.rank }} — {{ site.ccf_directory.year }} directory, edition {{ site.ccf_directory.edition }}">CCF {{ ranking.rank }}{% if ranking.label %} · {{ ranking.label }}{% endif %}</a>
+  {% endfor %}
+  {% if paper.impact_factor %}
+  <a class="publication-entry__impact" href="{{ paper.impact_url }}" target="_blank" rel="noopener" title="{{ paper.impact_year }} Journal Impact Factor">{{ paper.impact_year }} IF {{ paper.impact_factor }}</a>
+  {% endif %}
+  {% if paper.highlight %}
+  <span class="publication-entry__highlight">{{ paper.highlight }}</span>
+  {% endif %}
+</div>

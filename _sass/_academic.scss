@@ -711,6 +711,52 @@ a:hover {
   color: var(--cv-blue);
 }
 
+.publication-ranking-note,
+.page__content .publication-ranking-note {
+  margin: 0.5rem 0 1rem;
+  color: var(--cv-muted);
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+.ccf-badge,
+.page__content a.ccf-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.42rem;
+  color: var(--cv-blue-dark);
+  font-size: 0.7rem;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: var(--cv-blue-soft);
+  border: 1px solid #cbdcf0;
+  border-radius: 999px;
+}
+
+.page__content a.ccf-badge--a {
+  color: var(--cv-red-dark);
+  background: var(--cv-red-soft);
+  border-color: var(--cv-red-line);
+}
+
+.page__content a.ccf-badge--c {
+  color: #535e6d;
+  background: #f3f5f8;
+  border-color: #dce2e9;
+}
+
+.page__content a.ccf-badge:hover,
+.page__content a.ccf-badge:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  border-color: currentColor;
+}
+
 .publication-entry__meta .publication-entry__highlight {
   padding: 0.12rem 0.4rem;
   color: var(--cv-red-dark);
