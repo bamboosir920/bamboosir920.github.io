@@ -1,8 +1,9 @@
 ---
 permalink: /
-title: "Houcheng Su — Academic Homepage"
-excerpt: "Ph.D. candidate at HKUST (Guangzhou), expected to graduate in June 2028, researching Agentic AI for Science: multi-agent scientific workflows, computational genomics, spatial multi-omics, and scientific benchmarks."
+title: "Houcheng Su — Agent & AI for Science Research"
+excerpt: "Agent and LLM research by Houcheng Su: multi-agent scientific workflows, evaluation, and RL post-training. Ph.D. candidate at HKUST (Guangzhou), ByteDance AIDP, expected graduation June 2028."
 author_profile: true
+career_layout: true
 redirect_from:
   - /about/
   - /about.html
@@ -11,43 +12,63 @@ redirect_from:
 {% assign agent_papers = site.data.publications | where: "topic", "agents" %}
 {% assign science_papers = site.data.publications | where: "topic", "science" %}
 {% assign learning_papers = site.data.publications | where: "topic", "learning" %}
+{% assign selected_papers = site.data.publications | where: "selected", true | sort: "selected_order" %}
 
 <span class="anchor" id="about-me"></span>
 
-<section class="cv-section cv-intro" aria-labelledby="about-title">
-  <h2 id="about-title">😊 About Me</h2>
-  <p>I am a <strong class="text-accent">Ph.D. Candidate</strong> in <strong>Data Science and Analytics</strong> at the <strong>Hong Kong University of Science and Technology (Guangzhou)</strong>, advised by <a href="https://scholar.google.com/citations?user=1K76SCUAAAAJ" target="_blank" rel="noopener">Prof. Yanlin Zhang</a>. I expect to graduate in <strong class="text-accent">June 2028</strong>.</p>
-
-  <p>My research centers on <strong class="text-accent">Agentic AI for Science (AI4S)</strong>. I build <strong>tool-using, multi-agent systems</strong> for scientific analysis, with a focus on planning, execution, debugging, and result verification. My work includes <a href="https://ai4nucleome.github.io/BioMaster/" target="_blank" rel="noopener"><strong>BioMaster</strong></a>, a multi-agent system for automated bioinformatics workflows, and <a href="https://doi.org/10.64898/2026.03.02.709209" target="_blank" rel="noopener"><strong>PopGenAgent</strong></a>, an agent-mediated workflow for population genetics.</p>
-
-  <p>My <strong class="text-accent">AI for Science</strong> research spans <strong>computational genomics, biological foundation models, and spatial multi-omics integration</strong>, including <a href="https://doi.org/10.1093/bioinformatics/btag871" target="_blank" rel="noopener"><strong>SPAMO</strong></a>. I also work on benchmarks for biological sequence understanding, connecting scientific applications with the evaluation of language model capabilities.</p>
-
-  <p>I am also part of <a href="#experience"><strong>ByteDance’s AIDP (AI Data &amp; Security)</strong></a> team, where I develop agents for <strong>AI for Science benchmark dataset construction</strong> and contribute to <strong class="text-accent">reinforcement learning (RL) post-training</strong>.</p>
-
-  <p>Previously, I received my M.Sc. in Data Science from the <strong>University of Macau</strong>, where I was advised by <a href="https://scholar.google.com/citations?user=uFUPIekAAAAJ" target="_blank" rel="noopener">Prof. Chi-Man Vong</a>, and my B.Eng. in Computer Science and Technology from <strong>Sichuan Agricultural University</strong>.</p>
-
-  <p class="collaboration-note"><span aria-hidden="true">💬</span> I welcome research discussions and collaborations on <strong>scientific agents, AI for Science, and agent evaluation</strong>. Please feel free to contact me by <a href="mailto:hsu638@connect.hkust-gz.edu.cn">email</a>.</p>
-
-  <div class="research-focus" aria-label="Research focus">
-    <h3>Research Interests</h3>
-    <ul>
-      <li><span class="interest-icon" aria-hidden="true">🤖</span><span><strong>Scientific Agents:</strong> multi-agent collaboration, tool use, workflow planning, execution, debugging, and verification.</span></li>
-      <li><span class="interest-icon" aria-hidden="true">🧬</span><span><strong>AI for Science:</strong> computational genomics, biological foundation models, and spatial multi-omics integration.</span></li>
-      <li><span class="interest-icon" aria-hidden="true">🛡️</span><span><strong>Evaluation &amp; Reliable Learning:</strong> scientific benchmarks, RL post-training, domain adaptation, and domain generalization.</span></li>
-    </ul>
+<section class="cv-section cv-intro career-hero" aria-labelledby="about-title">
+  <p class="career-eyebrow">Agent &amp; LLM Research</p>
+  <h2 id="about-title">Building reliable<br><span>agents for science.</span></h2>
+  <p class="career-lead">I build <strong>tool-using, multi-agent systems</strong> for scientific analysis, with an emphasis on planning, debugging, and verifiable results.</p>
+  <p class="career-bio">I am a <strong>Ph.D. Candidate</strong> in Data Science and Analytics at <strong>HKUST (Guangzhou)</strong>, advised by <a href="https://scholar.google.com/citations?user=1K76SCUAAAAJ" target="_blank" rel="noopener">Prof. Yanlin Zhang</a>. My research connects <strong>AI agents, LLM evaluation, and computational biology</strong>.</p>
+  <dl class="career-facts">
+    <div><dt>Doctoral research</dt><dd>HKUST (Guangzhou)</dd></div>
+    <div><dt>Current team</dt><dd><a href="#experience">ByteDance · AIDP</a></dd></div>
+    <div><dt>Expected graduation</dt><dd>June 2028</dd></div>
+  </dl>
+  <div class="career-actions">
+    <a class="career-button career-button--primary" href="mailto:hsu638@connect.hkust-gz.edu.cn">Get in touch</a>
+    <a class="career-button career-button--secondary" href="#selected-work">Explore selected work</a>
+    <a href="https://scholar.google.com/citations?user=77x1NdQAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
   </div>
+</section>
+
+{% include career-experience.html %}
+
+{% include selected-work.html %}
+
+<section class="cv-section" id="research" aria-labelledby="research-title">
+  <div class="cv-heading"><h2 id="research-title">Research &amp; Expertise</h2><span>From agent systems to scientific evaluation</span></div>
+  <div class="expertise-grid">
+    <article class="expertise-card">
+      <p class="expertise-card__label">Build</p>
+      <h3>Agent systems</h3>
+      <p>Multi-agent collaboration, specialist tool use, workflow planning, execution debugging, and result verification.</p>
+    </article>
+    <article class="expertise-card">
+      <p class="expertise-card__label">Evaluate</p>
+      <h3>Evaluation &amp; post-training</h3>
+      <p>Scientific benchmark datasets, biological sequence evaluation, and contributions to RL post-training at ByteDance AIDP.</p>
+    </article>
+    <article class="expertise-card">
+      <p class="expertise-card__label">Apply</p>
+      <h3>AI for Science</h3>
+      <p>Bioinformatics workflows, population genetics, biological foundation models, and spatial multi-omics integration.</p>
+    </article>
+  </div>
+  <p class="expertise-note">My research background also includes <strong>domain adaptation, domain generalization, test-time learning, and medical vision</strong>.</p>
 </section>
 
 <section class="cv-section" id="news" aria-labelledby="news-title">
   <div class="cv-heading">
-    <h2 id="news-title">🔥 News</h2>
+    <h2 id="news-title">Latest Updates</h2><span>Research milestones &amp; releases</span>
   </div>
   <article class="featured-news" aria-labelledby="biomaster-cover-title">
-    <div class="featured-news__eyebrow"><span>🎊 Cover Article</span><time datetime="2026-08">August 2026</time></div>
-    <h3 id="biomaster-cover-title">Congratulations! BioMaster is the August cover article of <em>Patterns</em>, a Cell Press journal</h3>
-    <p><strong class="text-accent">BioMaster 2.0</strong> has been extensively rebuilt through secondary development on top of <strong>OpenCode</strong>. The refactored system provides a cleaner, more extensible foundation for knowledge-guided bioinformatics workflow planning, execution, debugging, and checking.</p>
+    <div class="featured-news__eyebrow"><span>Cover Article · Cell Press</span><time datetime="2026-08">August 2026</time></div>
+    <h3 id="biomaster-cover-title">BioMaster on the cover of <em>Patterns</em></h3>
+    <p><strong class="text-accent">BioMaster 2.0</strong> has been rebuilt on <strong>OpenCode</strong> for extensible bioinformatics workflow planning, execution, debugging, and checking.</p>
     <div class="featured-news__links">
-      <a href="https://ai4nucleome.github.io/BioMaster/" target="_blank" rel="noopener">Explore BioMaster 2.0 →</a>
+      <a href="https://ai4nucleome.github.io/BioMaster/" target="_blank" rel="noopener">Explore BioMaster 2.0</a>
       <a href="https://doi.org/10.1016/j.patter.2026.101611" target="_blank" rel="noopener">Read the Paper</a>
       <a href="https://github.com/ai4nucleome/BioMaster" target="_blank" rel="noopener">View Code</a>
     </div>
@@ -72,13 +93,15 @@ redirect_from:
 <section class="cv-section" id="publications" aria-labelledby="publications-title">
   <div class="cv-heading cv-heading--publications">
     <div>
-      <h2 id="publications-title">📝 Publications</h2>
+      <h2 id="publications-title">Publications</h2>
       <p><sup>*</sup> Equal contribution · <sup>‡</sup> Student first author · <sup>✉</sup> Corresponding author · My name is shown in bold.</p>
     </div>
-    <a href="https://scholar.google.com/citations?user=77x1NdQAAAAJ&hl=en" target="_blank" rel="noopener">Full list on Google Scholar →</a>
+    <a href="https://scholar.google.com/citations?user=77x1NdQAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
   </div>
 
-  <p class="publication-ranking-note">Venue rankings follow the <a href="{{ site.ccf_directory.url }}" target="_blank" rel="noopener">CCF {{ site.ccf_directory.year }} directory (edition {{ site.ccf_directory.edition }})</a>, not the year of publication. Unlisted venues and Findings are not labeled.</p>
+  <details class="publication-archive">
+    <summary><span>Browse all {{ site.data.publications.size }} publications</span><span>Grouped by research area</span></summary>
+    <p class="publication-ranking-note">Venue rankings follow the <a href="{{ site.ccf_directory.url }}" target="_blank" rel="noopener">CCF {{ site.ccf_directory.year }} directory (edition {{ site.ccf_directory.edition }})</a>, not the year of publication. Unlisted venues and Findings are not labeled.</p>
 
   <h3 class="publication-group-title"><span>Agentic Systems</span><span class="publication-group-count">{{ agent_papers.size }}</span></h3>
   <div class="scroll-window publication-list publication-list--scroll" tabindex="0" aria-label="Agentic Systems publications">
@@ -130,28 +153,11 @@ redirect_from:
     </article>
     {% endfor %}
   </div>
-</section>
-
-<section class="cv-section" id="experience" aria-labelledby="experience-title">
-  <div class="cv-heading"><h2 id="experience-title">💼 Work Experience</h2></div>
-  <article class="experience-entry" aria-labelledby="bytedance-title">
-    <div class="experience-entry__content">
-      <div class="experience-entry__header">
-        <h3 id="bytedance-title">ByteDance</h3>
-        <span class="experience-entry__date"><time datetime="2026-11">Nov 2026</time> — Present</span>
-      </div>
-      <p class="experience-entry__team"><strong>AIDP</strong> · AI Data &amp; Security</p>
-      <ul>
-        <li>Develop <strong>agents</strong> to build <strong>benchmark datasets for AI for Science</strong>.</li>
-        <li>Contribute to <strong>reinforcement learning (RL) post-training</strong>.</li>
-      </ul>
-    </div>
-    <a class="experience-entry__logo" href="https://www.bytedance.com/about" target="_blank" rel="noopener" aria-label="Visit ByteDance website"><img src="/images/company-bytedance.svg" alt="ByteDance logo" width="146" height="38" loading="lazy" decoding="async"></a>
-  </article>
+  </details>
 </section>
 
 <section class="cv-section" id="education" aria-labelledby="education-title">
-  <div class="cv-heading"><h2 id="education-title">📖 Education</h2></div>
+  <div class="cv-heading"><h2 id="education-title">Education</h2></div>
   <div class="education-list">
     <article class="education-card">
       <div class="education-card__content">
@@ -198,7 +204,7 @@ redirect_from:
 </section>
 
 <section class="cv-section" id="service" aria-labelledby="service-title">
-  <div class="cv-heading"><h2 id="service-title">📰 Peer Review</h2></div>
+  <div class="cv-heading"><h2 id="service-title">Peer Review</h2></div>
   <ul class="review-list" aria-label="Peer review experience">
     <li><time datetime="2027">2027</time><p><strong>ARR October cycle (NAACL 2027)</strong> Reviewer</p></li>
     <li><time datetime="2027">2027</time><p><strong>AAAI 2027</strong> Reviewer</p></li>
@@ -214,6 +220,17 @@ redirect_from:
     <li><time datetime="2024">2024</time><p><strong>IJCAI 2024</strong> Reviewer</p></li>
     <li class="review-list__journals"><span>Journals</span><p><strong>Frontiers of Computer Science</strong> · <strong>The Journal of Supercomputing</strong></p></li>
   </ul>
+</section>
+
+<section class="cv-section contact-section" id="contact" aria-labelledby="contact-title">
+  <p class="career-eyebrow">Let’s connect</p>
+  <h2 id="contact-title">Working on agents or scientific AI?</h2>
+  <p>I welcome conversations about <strong>Agent / LLM research roles</strong> and research collaborations. My expected Ph.D. graduation is <strong>June 2028</strong>.</p>
+  <div class="career-actions">
+    <a class="career-button career-button--primary" href="mailto:hsu638@connect.hkust-gz.edu.cn">Email me</a>
+    <a href="https://github.com/bamboosir920" target="_blank" rel="noopener">Explore my GitHub</a>
+  </div>
+  <p class="contact-address"><a href="mailto:hsu638@connect.hkust-gz.edu.cn">hsu638@connect.hkust-gz.edu.cn</a></p>
 </section>
 
 <footer class="cv-footer">

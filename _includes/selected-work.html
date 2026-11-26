@@ -1,0 +1,19 @@
+<section class="cv-section" id="selected-work" aria-labelledby="selected-work-title">
+  <div class="cv-heading"><h2 id="selected-work-title">Selected Work</h2><span>Systems, benchmarks &amp; scientific methods</span></div>
+  <div class="selected-work-grid">
+    {% for paper in selected_papers %}
+    <article class="work-card{% if forloop.first %} work-card--featured{% endif %}">
+      <a class="work-card__image" href="{{ paper.project | default: paper.url }}" target="_blank" rel="noopener" aria-label="Explore {{ paper.title }}"><img src="{{ paper.image }}" alt="{{ paper.image_alt | default: paper.title }}" loading="lazy" decoding="async"></a>
+      <div class="work-card__body">
+        <p class="work-card__eyebrow">{{ paper.contribution }} · {{ paper.year }}</p>
+        <h3><a href="{{ paper.project | default: paper.url }}" target="_blank" rel="noopener" aria-label="Explore {{ paper.title }}">{{ paper.short_title }}</a></h3>
+        <p class="work-card__summary">{{ paper.summary }}</p>
+        <p class="work-card__venue">{{ paper.venue }}{% for ranking in paper.ccf %} <a class="ccf-badge ccf-badge--{{ ranking.rank | downcase }}" href="{{ site.ccf_directory.url }}#page={{ ranking.page }}" target="_blank" rel="noopener" title="{{ ranking.venue }}: CCF {{ ranking.rank }} — {{ site.ccf_directory.year }} directory">CCF {{ ranking.rank }}</a>{% endfor %}</p>
+        {% if paper.recognition %}<p class="work-card__recognition">{{ paper.recognition }}</p>{% endif %}
+        <ul class="work-card__tags" aria-label="Research topics">{% for focus in paper.focus %}<li>{{ focus }}</li>{% endfor %}</ul>
+        <div class="work-card__links">{% if paper.project %}<a href="{{ paper.project }}" target="_blank" rel="noopener">Project</a>{% endif %}<a href="{{ paper.url }}" target="_blank" rel="noopener">Paper</a>{% if paper.code %}<a href="{{ paper.code }}" target="_blank" rel="noopener">Code</a>{% endif %}</div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

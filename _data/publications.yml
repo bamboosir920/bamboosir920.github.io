@@ -1,4 +1,11 @@
 - title: "BioMaster: Multi-agent system for automated bioinformatics analysis workflow"
+  selected: true
+  selected_order: 1
+  short_title: "BioMaster"
+  contribution: "Co-first author"
+  summary: "A multi-agent system for automated bioinformatics analysis, from workflow planning and tool execution to debugging and checking."
+  recognition: "August 2026 cover article · BioMaster 2.0 rebuilt on OpenCode"
+  focus: ["Multi-agent systems", "Tool use", "Scientific workflows"]
   authors: "Houcheng Su*, Junning Feng*, Yawen Lu, Yucheng Xu, Jinming Yang, Haojie Lu, Jixin Yang, Xu Yang, Sirui Xie, Weicai Long, Chengrui Wang, Yusen Hou, Tingyu Zhu, Yanlin Zhang"
   venue: "Patterns · Cell Press"
   year: "2026"
@@ -15,6 +22,13 @@
   image_alt: "BioMaster multi-agent architecture for automated bioinformatics workflow planning, execution, debugging, and checking"
 
 - title: "PopGenAgent: An Agent-Mediated Workflow for Population Genetics Analyses"
+  selected: true
+  selected_order: 2
+  short_title: "PopGenAgent"
+  contribution: "First author"
+  summary: "An agent-mediated workflow for population genetics analyses, connecting AI agents with specialist scientific tasks."
+  recognition: "Preprint"
+  focus: ["Scientific agents", "Population genetics"]
   authors: "Houcheng Su, Weicai Long, Juning Feng, Yusen Hou, Yanlin Zhang"
   venue: "bioRxiv"
   year: "2026"
@@ -25,6 +39,13 @@
   image: "/images/popgen-agent-result.png"
 
 - title: "SPAMO: Spatial Multi-Omics Integration via Dual-Graph Encoding and Neighborhood-Constrained Cross-Modal Fusion"
+  selected: true
+  selected_order: 4
+  short_title: "SPAMO"
+  contribution: "First author"
+  summary: "Spatial multi-omics integration through dual-graph encoding and neighborhood-constrained cross-modal fusion."
+  recognition: "Accepted 20 Nov 2026"
+  focus: ["Graph learning", "Cross-modal fusion", "Multi-omics"]
   authors: "Houcheng Su, Juning Feng, Weicai Long, Yusen Hou, Yanlin Zhang✉"
   venue: "Bioinformatics"
   ccf:
@@ -45,6 +66,12 @@
   image_alt: "SPAMO framework with dual-graph encoding, neighborhood-constrained cross-modal attention, gated residual fusion, and reconstruction"
 
 - title: "GenomeQA: Benchmarking General Large Language Models for Genome Sequence Understanding"
+  selected: true
+  selected_order: 3
+  short_title: "GenomeQA"
+  contribution: "Co-author"
+  summary: "A benchmark for evaluating how general large language models understand genome sequences across six biological tasks."
+  focus: ["LLM evaluation", "Scientific benchmarks", "Genomics"]
   authors: "Weicai Long, Yusen Hou, Junning Feng, Houcheng Su, Shuo Yang, Donglin Xie, Yanlin Zhang"
   venue: "ACL"
   ccf:
