@@ -782,11 +782,41 @@ a:hover {
 }
 
 .experience-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px;
+  gap: 1.25rem;
+  align-items: center;
   padding: 1.2rem 1.25rem;
   background: var(--cv-surface);
   border: 1px solid var(--cv-line);
   border-left: 3px solid var(--cv-blue);
   border-radius: 10px;
+}
+
+.experience-entry__content {
+  min-width: 0;
+}
+
+.experience-entry__logo {
+  display: grid;
+  place-items: center;
+  min-height: 88px;
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid var(--cv-line);
+  border-radius: 9px;
+}
+
+.experience-entry__logo img,
+.page__content .experience-entry__logo:hover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .experience-entry__header {
@@ -1035,6 +1065,19 @@ a:hover {
 }
 
 @media (max-width: 900px) {
+  .experience-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .experience-entry__logo {
+    grid-row: 1;
+    justify-self: start;
+    width: 170px;
+    max-width: 100%;
+    min-height: 60px;
+  }
+
   #main {
     grid-template-columns: 200px minmax(0, 1fr);
     gap: 2.25rem;

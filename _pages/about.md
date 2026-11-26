@@ -128,15 +128,18 @@ redirect_from:
 <section class="cv-section" id="experience" aria-labelledby="experience-title">
   <div class="cv-heading"><h2 id="experience-title">💼 Work Experience</h2></div>
   <article class="experience-entry" aria-labelledby="bytedance-title">
-    <div class="experience-entry__header">
-      <h3 id="bytedance-title">ByteDance</h3>
-      <span class="experience-entry__date"><time datetime="2026-11">Nov 2026</time> — Present</span>
+    <div class="experience-entry__content">
+      <div class="experience-entry__header">
+        <h3 id="bytedance-title">ByteDance</h3>
+        <span class="experience-entry__date"><time datetime="2026-11">Nov 2026</time> — Present</span>
+      </div>
+      <p class="experience-entry__team"><strong>AIDP</strong> · AI Data &amp; Security</p>
+      <ul>
+        <li>Develop <strong>agents</strong> to build <strong>benchmark datasets for AI for Science</strong>.</li>
+        <li>Contribute to <strong>reinforcement learning (RL) post-training</strong>.</li>
+      </ul>
     </div>
-    <p class="experience-entry__team"><strong>AIDP</strong> · AI Data &amp; Security</p>
-    <ul>
-      <li>Develop <strong>agents</strong> to build <strong>benchmark datasets for AI for Science</strong>.</li>
-      <li>Contribute to <strong>reinforcement learning (RL) post-training</strong>.</li>
-    </ul>
+    <a class="experience-entry__logo" href="https://www.bytedance.com/about" target="_blank" rel="noopener" aria-label="Visit ByteDance website"><img src="/images/company-bytedance.svg" alt="ByteDance logo" width="146" height="38" loading="lazy" decoding="async"></a>
   </article>
 </section>
 
