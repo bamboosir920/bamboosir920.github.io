@@ -50,6 +50,7 @@ redirect_from:
   </article>
   <div class="scroll-window news-window" tabindex="0" aria-label="News updates; scroll to read older items">
     <ul class="news-list">
+      <li class="news-list__featured"><time datetime="2026-11">2026.11:</time><p><span aria-hidden="true">🎉</span> I joined <strong class="text-accent">ByteDance’s AIDP (AI Data &amp; Security)</strong> team, developing agents to build <strong>AI for Science benchmark datasets</strong> and contributing to <strong>RL post-training</strong>.</p></li>
       <li class="news-list__featured"><time datetime="2026-08">2026.08:</time><p><span aria-hidden="true">🎊🎊</span> <a href="https://ai4nucleome.github.io/BioMaster/" target="_blank" rel="noopener"><strong>BioMaster 2.0</strong></a>, an extensive OpenCode-based refactor, is now online.</p></li>
       <li><time datetime="2026-07">2026.07:</time><p><span aria-hidden="true">🎉🎉</span> <a href="https://doi.org/10.1016/j.patter.2026.101611" target="_blank" rel="noopener"><strong>BioMaster</strong></a> was published in <em>Patterns</em>, a <strong>Cell Press</strong> journal.</p></li>
       <li><time datetime="2026-04">2026.04:</time><p><span aria-hidden="true">🎉🎉</span> <a href="https://doi.org/10.18653/v1/2026.acl-long.1655" target="_blank" rel="noopener"><strong>GenomeQA</strong></a> and <a href="https://doi.org/10.18653/v1/2026.findings-acl.1432" target="_blank" rel="noopener"><strong>PhageBench</strong></a> appeared at ACL 2026.</p></li>
@@ -124,6 +125,21 @@ redirect_from:
   </div>
 </section>
 
+<section class="cv-section" id="experience" aria-labelledby="experience-title">
+  <div class="cv-heading"><h2 id="experience-title">💼 Work Experience</h2></div>
+  <article class="experience-entry" aria-labelledby="bytedance-title">
+    <div class="experience-entry__header">
+      <h3 id="bytedance-title">ByteDance</h3>
+      <span class="experience-entry__date"><time datetime="2026-11">Nov 2026</time> — Present</span>
+    </div>
+    <p class="experience-entry__team"><strong>AIDP</strong> · AI Data &amp; Security</p>
+    <ul>
+      <li>Develop <strong>agents</strong> to build <strong>benchmark datasets for AI for Science</strong>.</li>
+      <li>Contribute to <strong>reinforcement learning (RL) post-training</strong>.</li>
+    </ul>
+  </article>
+</section>
+
 <section class="cv-section" id="education" aria-labelledby="education-title">
   <div class="cv-heading"><h2 id="education-title">📖 Education</h2></div>
   <div class="education-list">
@@ -187,5 +203,5 @@ redirect_from:
 </section>
 
 <footer class="cv-footer">
-  <p>© {{ 'now' | date: "%Y" }} Houcheng Su · Last updated August 2026</p>
+  <p>© {{ 'now' | date: "%Y" }} Houcheng Su · Last updated November 2026</p>
 </footer>

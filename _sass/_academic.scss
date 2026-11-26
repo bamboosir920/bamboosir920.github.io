@@ -781,6 +781,52 @@ a:hover {
   font-weight: 600;
 }
 
+.experience-entry {
+  padding: 1.2rem 1.25rem;
+  background: var(--cv-surface);
+  border: 1px solid var(--cv-line);
+  border-left: 3px solid var(--cv-blue);
+  border-radius: 10px;
+}
+
+.experience-entry__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.page__content .experience-entry h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.experience-entry__date {
+  color: var(--cv-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.page__content .experience-entry__team {
+  margin: 0 0 0.65rem;
+  color: var(--cv-blue-dark);
+  font-size: 0.94rem;
+}
+
+.experience-entry ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.experience-entry li {
+  margin: 0.25rem 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
 .education-list {
   display: grid;
   gap: 1rem;
