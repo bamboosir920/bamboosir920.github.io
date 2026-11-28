@@ -13,7 +13,7 @@ redirect_from:
 {% assign science_papers = site.data.publications | where: "topic", "science" %}
 {% assign learning_papers = site.data.publications | where: "topic", "learning" %}
 
-<span class="anchor" id="about-me"></span>
+<div class="anchor" id="about-me"></div>
 
 <section class="cv-section cv-intro" aria-labelledby="about-title">
   <h2 id="about-title">About Me</h2>
@@ -46,7 +46,7 @@ redirect_from:
 
 {% include career-experience.html %}
 
-<span class="anchor" id="selected-work"></span>
+<div class="anchor" id="selected-work"></div>
 <section class="cv-section" id="publications" aria-labelledby="publications-title">
   <div class="cv-heading">
     <h2 id="publications-title">Publications</h2>
