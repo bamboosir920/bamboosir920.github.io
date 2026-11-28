@@ -2,3 +2,5 @@ _site/
 tmp/
 push.sh
 .DS_Store
+__pycache__/
+google_scholar_crawler/results/

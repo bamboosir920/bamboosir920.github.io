@@ -1,0 +1,12 @@
+{% assign scholar = site.data.scholar %}
+<section class="scholar-stats" aria-label="Google Scholar statistics"
+  data-scholar-id="{{ scholar.scholar_id }}"
+  data-endpoint="https://raw.githubusercontent.com/{{ site.repository }}/google-scholar-stats/gs_data.json">
+  <a class="scholar-stats__source" href="{{ author.googlescholar }}" target="_blank" rel="noopener">Google Scholar <span>· all time</span></a>
+  <dl class="scholar-stats__values">
+    <div><dt>Citations</dt><dd data-metric="citedby">{{ scholar.citedby | default: '—' }}</dd></div>
+    <div><dt>h-index</dt><dd data-metric="hindex">{{ scholar.hindex | default: '—' }}</dd></div>
+  </dl>
+  <p class="scholar-stats__updated" aria-live="polite">Updated <time datetime="{{ scholar.updated }}">{{ scholar.updated | date: '%d %b %Y' }}</time></p>
+  <script type="application/json" id="scholar-stats-snapshot">{{ scholar | jsonify }}</script>
+</section>

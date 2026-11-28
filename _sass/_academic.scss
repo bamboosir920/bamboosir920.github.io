@@ -90,6 +90,7 @@ a:focus-visible,
 }
 .academic-nav__links li { margin: 0; }
 .academic-nav__links a {
+  position: relative;
   display: block;
   padding: 0.8rem 0;
   color: #515a63;
@@ -97,7 +98,22 @@ a:focus-visible,
   font-weight: 500;
   text-decoration: none;
 }
-.academic-nav__links a:hover { color: var(--cv-blue); text-decoration: underline; }
+.academic-nav__links a::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.35rem;
+  left: 0;
+  height: 2px;
+  background: var(--cv-blue);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.academic-nav__links a:hover,
+.academic-nav__links a[aria-current="location"] { color: var(--cv-blue); text-decoration: none; }
+.academic-nav__links a:hover::after,
+.academic-nav__links a:focus-visible::after,
+.academic-nav__links a[aria-current="location"]::after { transform: scaleX(1); }
 
 #main {
   display: grid;
@@ -188,6 +204,16 @@ a:focus-visible,
   text-align: center;
 }
 .profile__links li > span { font-size: 0.5rem; }
+
+.scholar-stats { margin-top: 1.2rem; padding-top: 0.85rem; border-top: 1px solid var(--cv-line); }
+.scholar-stats__source { color: var(--cv-blue); font-size: 0.875rem; text-decoration: none; }
+.scholar-stats__source:hover { text-decoration: underline; }
+.scholar-stats__source span { color: var(--cv-muted); font-size: 0.8125rem; }
+.scholar-stats__values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin: 0.5rem 0 0; }
+.scholar-stats__values > div { display: flex; flex-direction: column; }
+.scholar-stats__values dt { color: var(--cv-muted); font-size: 0.875rem; font-weight: 400; }
+.scholar-stats__values dd { order: -1; margin: 0; color: var(--cv-text); font-size: 1.5rem; font-weight: 650; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.profile .scholar-stats__updated { margin: 0.45rem 0 0; color: var(--cv-muted); font-size: 0.8125rem; line-height: 1.5; }
 
 .cv-section { margin: 0 0 2.1rem; padding: 0; }
 .page__content .cv-section > h2,
@@ -391,11 +417,31 @@ a:focus-visible,
 .page__content *,
 .masthead * { transition: none; }
 
+/* Small interaction cues only; the page stays fully readable without JS. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .academic-nav__links a::after { transition: transform 180ms ease; }
+  .profile__links a,
+  .publication-entry__links a { transition: color 160ms ease; }
+  .publication-entry__thumb { transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .publication-entry__thumb:hover { border-color: #b8cbdc; box-shadow: 0 3px 10px rgba(36, 91, 141, 0.08); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .publication-entry__thumb:hover { transform: translateY(-2px); }
+}
+
 @media (max-width: 1050px) {
   #main { grid-template-columns: 180px minmax(0, 1fr); gap: 2rem; }
   .academic-nav__links { column-gap: 1rem; }
   .publication-entry { grid-template-columns: 165px minmax(0, 1fr); }
   .publication-entry__thumb { width: 165px; height: 120px; }
+}
+
+/* Let the complete profile scroll normally on short laptop screens. */
+@media (min-width: 801px) and (max-height: 800px) {
+  .sidebar.sticky { position: static; }
 }
 
 @media (max-width: 800px) {
@@ -419,6 +465,7 @@ a:focus-visible,
   .profile__links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin-top: 0.7rem; }
   .profile .profile__links li { margin: 0; }
   .profile .profile__links li:first-child { display: none; }
+  .scholar-stats { grid-column: 1 / -1; width: 100%; max-width: 280px; margin-top: 0.9rem; padding-top: 0.75rem; }
 }
 
 @media (max-width: 520px) {
@@ -455,6 +502,7 @@ a:focus-visible,
   .profile .profile__avatar { width: 84px; height: 84px; margin: 0; }
   .profile__links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0; }
   .profile .profile__links li { margin: 0; }
+  .scholar-stats { grid-column: 1 / -1; max-width: 240px; }
   .news-window { max-height: none; overflow: visible; }
   .publication-entry { grid-template-columns: 110px minmax(0, 1fr); break-inside: avoid; }
   .publication-entry__thumb { width: 110px; height: 80px; }

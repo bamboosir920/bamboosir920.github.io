@@ -10,7 +10,6 @@ title                    : "Houcheng Su"
 description              : "Agent and LLM research by Houcheng Su: multi-agent scientific workflows, evaluation, and RL post-training. Ph.D. candidate at HKUST (Guangzhou), ByteDance AIDP, expected graduation June 2028."
 url                      : "https://bamboosir920.github.io"
 repository               : "bamboosir920/bamboosir920.github.io"
-google_scholar_stats_use_cdn : true
 
 # Use one explicit directory edition for all venue badges, regardless of paper year.
 ccf_directory:

@@ -22,7 +22,7 @@ assert(!html.includes('career-hero'), 'No oversized marketing hero');
 for (const match of html.matchAll(/\bhref="(?:\/)?#([^"]+)"/g)) {
   assert(ids.includes(match[1]), `Missing anchor: ${match[1]}`);
 }
-for (const match of html.matchAll(/\b(?:src|href)="((?:\/?images\/|assets\/)[^"]+)"/g)) {
+for (const match of html.matchAll(/\b(?:src|href)="(\/?(?:images\/|assets\/)[^"]+)"/g)) {
   assert(fs.existsSync(path.join(root, '_site', match[1].replace(/^\//, ''))), `Missing asset: ${match[1]}`);
 }
 
@@ -61,4 +61,8 @@ assert(html.includes('June 2028'));
 assert(!/\{%|\{\{/.test(html), 'All Liquid expressions should be rendered');
 assert(css.includes('.academic-nav') && css.includes('.publication-entry'));
 assert(!css.includes('.work-card') && !css.includes('.career-hero'), 'Old presentation styles removed');
+assert(html.includes('class="scholar-stats"') && html.includes('data-metric="citedby">353</dd>'));
+assert(html.includes('data-metric="hindex">11</dd>') && html.includes('Updated <time'));
+assert(html.includes('/assets/js/scholar-stats.js') && html.includes('/assets/js/academic.js'));
+assert(css.includes('prefers-reduced-motion') && css.includes('aria-current'));
 console.log(`PASS: ${paperCount} visible illustrated publications, author roles, metadata, education, reviewing, section order, anchors and local assets.`);
