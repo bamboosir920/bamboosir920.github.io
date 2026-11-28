@@ -39,7 +39,6 @@
 @import "vendor/font-awesome/brands";
 @import "vendor/magnific-popup/magnific-popup";
 @import "print";
-@import "academic";
 
 .paper-box {
     display: flex;
@@ -109,4 +108,4 @@ h1:before, .anchor:before {
     font-size: .8em;
 }
 
-@import "career";
+@import "academic";

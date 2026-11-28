@@ -1,73 +1,64 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
 
 const root = process.cwd();
 const html = fs.readFileSync(path.join(root, '_site/index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, '_site/assets/css/main.css'), 'utf8');
-const behavior = fs.readFileSync(path.join(root, 'assets/js/career.js'), 'utf8');
+const data = fs.readFileSync(path.join(root, '_data/publications.yml'), 'utf8');
+const paperCount = [...data.matchAll(/^- title:/gm)].length;
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+
 assert.equal(ids.length, new Set(ids).size, 'HTML IDs must be unique');
 assert.equal((html.match(/<h1\b/g) || []).length, 1, 'One primary identity heading');
 assert.equal((html.match(/<head>/g) || []).length, 1, 'No nested document heads');
 assert(!html.includes('<base'), 'Internal links must not inherit target=_blank');
-assert(!html.includes('assets/js/main.min.js'), 'Use native homepage interactions');
+assert(!html.includes('assets/js/main.min.js'), 'No legacy navigation script on the homepage');
+assert(!html.includes('assets/js/career.js'), 'No obsolete archive script');
+assert(!html.includes('<details'), 'All publications are visible without expanding an archive');
+assert(!html.includes('work-card'), 'No duplicate project-card wall');
+assert(!html.includes('career-hero'), 'No oversized marketing hero');
 
 for (const match of html.matchAll(/\bhref="(?:\/)?#([^"]+)"/g)) {
   assert(ids.includes(match[1]), `Missing anchor: ${match[1]}`);
 }
-for (const match of html.matchAll(/\bsrc="((?:\/?images\/|assets\/)[^"]+)"/g)) {
+for (const match of html.matchAll(/\b(?:src|href)="((?:\/?images\/|assets\/)[^"]+)"/g)) {
   assert(fs.existsSync(path.join(root, '_site', match[1].replace(/^\//, ''))), `Missing asset: ${match[1]}`);
 }
 
-const paperCount = Number(html.match(/Browse all (\d+) publications/)[1]);
-assert.equal((html.match(/<article class="publication-entry">/g) || []).length, paperCount);
-assert.equal((html.match(/<article class="work-card(?: work-card--featured)?">/g) || []).length, 4);
-const selected = html.slice(html.indexOf('id="selected-work"'), html.indexOf('id="research"'));
-assert(selected.indexOf('BioMaster') < selected.indexOf('PopGenAgent'));
-assert(selected.indexOf('PopGenAgent') < selected.indexOf('GenomeQA'));
-assert(selected.indexOf('GenomeQA') < selected.indexOf('SPAMO'));
-assert(selected.includes('Co-first author'));
-assert(selected.includes('Co-author'));
-assert(selected.includes('Preprint'));
-assert(selected.includes('Accepted 20 Nov 2026'));
+const entries = [...html.matchAll(/<article class="publication-entry">([\s\S]*?)<\/article>/g)].map(match => match[1]);
+assert.equal(entries.length, paperCount, 'Each publication appears exactly once');
+for (const entry of entries) {
+  assert(entry.includes('<img '), 'Every paper retains its figure');
+  assert(entry.includes('<strong>Houcheng Su</strong>'), 'Author name stays bold');
+  assert(entry.includes('>Paper</a>'), 'Every paper has its paper link');
+}
+for (const match of data.matchAll(/^  authors: "(.*)"$/gm)) {
+  assert(html.includes(match[1].replace('Houcheng Su', '<strong>Houcheng Su</strong>')), 'Full author list and contribution markers preserved');
+}
+for (const match of data.matchAll(/^  url: "(.*)"$/gm)) {
+  assert(html.includes(`href="${match[1]}"`), 'Paper URL preserved');
+}
+assert(entries[0].includes('BioMaster'));
+assert(entries[1].includes('PopGenAgent') && entries[1].includes('Preprint'));
+assert(entries[2].includes('SPAMO') && entries[2].includes('First author · Accepted 20 Nov 2026'));
+assert(html.includes('August 2026 cover article'));
+assert(html.includes('Cell Press') && html.includes('OpenCode'));
+assert(html.includes('Equal contribution') && html.includes('Student first author') && html.includes('Corresponding author'));
+assert.equal((html.match(/class="education-card"/g) || []).length, 3, 'All degrees remain');
+assert.equal((html.match(/<li><time datetime="202[4567]">/g) || []).length, 12, 'All conference review entries remain');
+assert(html.includes('Frontiers of Computer Science') && html.includes('The Journal of Supercomputing'));
 
 let previous = -1;
-for (const id of ['about-title', 'experience', 'selected-work', 'research', 'news', 'publications', 'education', 'service', 'contact']) {
+for (const id of ['about-title', 'research', 'news', 'experience', 'publications', 'education', 'service', 'contact']) {
   const index = html.indexOf(`id="${id}"`);
   assert(index > previous, `Section order: ${id}`);
   previous = index;
 }
+assert(html.includes('id="selected-work"'), 'Keep existing project deep links working');
 assert(html.includes('CCF 2026 directory (edition 7)'));
-assert(html.includes('Expected graduation'));
 assert(html.includes('June 2028'));
 assert(!/\{%|\{\{/.test(html), 'All Liquid expressions should be rendered');
-assert(css.includes('.career-hero') && css.includes('.selected-work-grid'));
-
-const events = {};
-const clicks = [];
-const archive = { open: false };
-const windowStub = { location: { hash: '' }, addEventListener: (event, listener) => { events[event] = listener; } };
-vm.runInNewContext(behavior, {
-  window: windowStub,
-  document: {
-    querySelector: () => archive,
-    querySelectorAll: () => [{ addEventListener: (_event, listener) => clicks.push(listener) }],
-  },
-});
-assert.equal(archive.open, false);
-events.beforeprint();
-assert.equal(archive.open, true, 'Printing reveals the full archive');
-events.afterprint();
-assert.equal(archive.open, false, 'Printing restores the prior state');
-windowStub.location.hash = '#publications';
-events.hashchange();
-assert.equal(archive.open, true, 'Deep links reveal publications');
-archive.open = false;
-clicks[0]();
-assert.equal(archive.open, true, 'Navigation reveals publications');
-events.beforeprint();
-events.afterprint();
-assert.equal(archive.open, true, 'An open archive stays open after printing');
-console.log(`PASS: ${paperCount} publications, 4 selected projects, section order, anchors, assets, metadata and archive interactions.`);
+assert(css.includes('.academic-nav') && css.includes('.publication-entry'));
+assert(!css.includes('.work-card') && !css.includes('.career-hero'), 'Old presentation styles removed');
+console.log(`PASS: ${paperCount} visible illustrated publications, author roles, metadata, education, reviewing, section order, anchors and local assets.`);

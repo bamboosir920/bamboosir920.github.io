@@ -1,0 +1,12 @@
+<article class="publication-entry">
+  <a class="publication-entry__thumb" href="{{ paper.url }}" target="_blank" rel="noopener" aria-label="Open {{ paper.title | escape }}">
+    <img src="{{ paper.image }}" alt="{{ paper.image_alt | default: paper.title | escape }}" loading="lazy" decoding="async">
+  </a>
+  <div class="publication-entry__content">
+    <h4><a href="{{ paper.url }}" target="_blank" rel="noopener">{{ paper.title }}</a></h4>
+    <p class="publication-entry__authors">{{ paper.authors | replace: "Houcheng Su", "<strong>Houcheng Su</strong>" }}</p>
+    {% include publication-meta.html %}
+    {% if paper.summary %}<p class="publication-entry__summary">{{ paper.summary }}</p>{% endif %}
+    <div class="publication-entry__links"><a href="{{ paper.url }}" target="_blank" rel="noopener">Paper</a>{% if paper.project %}<a href="{{ paper.project }}" target="_blank" rel="noopener">Project</a>{% endif %}{% if paper.code %}<a href="{{ paper.code }}" target="_blank" rel="noopener">Code</a>{% endif %}</div>
+  </div>
+</article>

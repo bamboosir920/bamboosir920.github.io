@@ -3,7 +3,7 @@ permalink: /
 title: "Houcheng Su — Agent & AI for Science Research"
 excerpt: "Agent and LLM research by Houcheng Su: multi-agent scientific workflows, evaluation, and RL post-training. Ph.D. candidate at HKUST (Guangzhou), ByteDance AIDP, expected graduation June 2028."
 author_profile: true
-career_layout: true
+academic_layout: true
 redirect_from:
   - /about/
   - /about.html
@@ -12,148 +12,69 @@ redirect_from:
 {% assign agent_papers = site.data.publications | where: "topic", "agents" %}
 {% assign science_papers = site.data.publications | where: "topic", "science" %}
 {% assign learning_papers = site.data.publications | where: "topic", "learning" %}
-{% assign selected_papers = site.data.publications | where: "selected", true | sort: "selected_order" %}
 
 <span class="anchor" id="about-me"></span>
 
-<section class="cv-section cv-intro career-hero" aria-labelledby="about-title">
-  <p class="career-eyebrow">Agent &amp; LLM Research</p>
-  <h2 id="about-title">Building reliable<br><span>agents for science.</span></h2>
-  <p class="career-lead">I build <strong>tool-using, multi-agent systems</strong> for scientific analysis, with an emphasis on planning, debugging, and verifiable results.</p>
-  <p class="career-bio">I am a <strong>Ph.D. Candidate</strong> in Data Science and Analytics at <strong>HKUST (Guangzhou)</strong>, advised by <a href="https://scholar.google.com/citations?user=1K76SCUAAAAJ" target="_blank" rel="noopener">Prof. Yanlin Zhang</a>. My research connects <strong>AI agents, LLM evaluation, and computational biology</strong>.</p>
-  <dl class="career-facts">
-    <div><dt>Doctoral research</dt><dd>HKUST (Guangzhou)</dd></div>
-    <div><dt>Current team</dt><dd><a href="#experience">ByteDance · AIDP</a></dd></div>
-    <div><dt>Expected graduation</dt><dd>June 2028</dd></div>
-  </dl>
-  <div class="career-actions">
-    <a class="career-button career-button--primary" href="mailto:hsu638@connect.hkust-gz.edu.cn">Get in touch</a>
-    <a class="career-button career-button--secondary" href="#selected-work">Explore selected work</a>
-    <a href="https://scholar.google.com/citations?user=77x1NdQAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+<section class="cv-section cv-intro" aria-labelledby="about-title">
+  <h2 id="about-title">About Me</h2>
+  <p>I am a <strong>Ph.D. Candidate</strong> in Data Science and Analytics at <a href="https://www.hkust-gz.edu.cn/" target="_blank" rel="noopener">HKUST (Guangzhou)</a>, advised by <a href="https://scholar.google.com/citations?user=1K76SCUAAAAJ" target="_blank" rel="noopener">Prof. Yanlin Zhang</a>. My expected graduation is <strong class="text-accent">June 2028</strong>.</p>
+  <p>My research focuses on <strong>AI agents, large language models, and AI for Science</strong>. I build tool-using, multi-agent systems for scientific workflow planning, execution, debugging, and verification, including <a href="https://ai4nucleome.github.io/BioMaster/" target="_blank" rel="noopener">BioMaster</a> and <a href="https://doi.org/10.64898/2026.03.02.709209" target="_blank" rel="noopener">PopGenAgent</a>. I also work on scientific benchmarks, biological foundation models, and spatial multi-omics integration.</p>
+  <p>Since November 2026, I have been part of <a href="#experience"><strong>ByteDance’s AIDP (AI Data &amp; Security)</strong></a> team, developing agents for AI for Science benchmark data and contributing to <strong>RL post-training</strong>.</p>
+  <p class="research-note" id="research"><strong>Research background:</strong> My earlier work spans domain adaptation, domain generalization, test-time learning, and medical vision.</p>
+  <p class="collaboration-note">I welcome discussions about <strong>Agent / LLM research roles</strong> and research collaborations. Feel free to <a href="mailto:hsu638@connect.hkust-gz.edu.cn">email me</a>.</p>
+</section>
+
+<section class="cv-section" id="news" aria-labelledby="news-title">
+  <div class="cv-heading"><h2 id="news-title">News</h2></div>
+  <div class="scroll-window news-window" tabindex="0" aria-label="News updates; scroll to read older items">
+    <ul class="news-list">
+      <li><time datetime="2026-11-20">2026.11</time><p>My first-author paper <a href="https://doi.org/10.1093/bioinformatics/btag871" target="_blank" rel="noopener"><strong>SPAMO</strong></a> was accepted by <strong>Bioinformatics</strong> (<a class="ccf-badge ccf-badge--a" href="{{ site.ccf_directory.url }}#page=67" target="_blank" rel="noopener">CCF A</a>) on <strong>20 Nov 2026</strong>.</p></li>
+      <li><time datetime="2026-11">2026.11</time><p>I joined <strong>ByteDance AIDP</strong>, working on scientific agents, benchmark datasets, and RL post-training.</p></li>
+      <li><time datetime="2026-08">2026.08</time><p><span aria-hidden="true">🎉</span> <a href="https://doi.org/10.1016/j.patter.2026.101611" target="_blank" rel="noopener"><strong>BioMaster</strong></a> was selected as the <strong class="text-accent">August 2026 cover article</strong> of <em>Patterns</em>, a <strong>Cell Press</strong> journal!</p></li>
+      <li><time datetime="2026-08">2026.08</time><p><a href="https://ai4nucleome.github.io/BioMaster/" target="_blank" rel="noopener"><strong>BioMaster 2.0</strong></a> is online, extensively rebuilt on <strong>OpenCode</strong> for bioinformatics workflow planning, execution, debugging, and checking.</p></li>
+      <li><time datetime="2026-07">2026.07</time><p><a href="https://doi.org/10.1016/j.patter.2026.101611" target="_blank" rel="noopener"><strong>BioMaster</strong></a> was published in <em>Patterns</em>, a Cell Press journal.</p></li>
+      <li><time datetime="2026-04">2026.04</time><p><a href="https://doi.org/10.18653/v1/2026.acl-long.1655" target="_blank" rel="noopener"><strong>GenomeQA</strong></a> and <a href="https://doi.org/10.18653/v1/2026.findings-acl.1432" target="_blank" rel="noopener"><strong>PhageBench</strong></a> appeared at ACL 2026 and Findings of ACL 2026.</p></li>
+      <li><time datetime="2026-04">2026.04</time><p>We released <a href="https://doi.org/10.64898/2026.03.02.709209" target="_blank" rel="noopener"><strong>PopGenAgent</strong></a> for population genetics analyses.</p></li>
+      <li><time datetime="2025-05">2025.05</time><p><a href="https://proceedings.mlr.press/v267/wang25cq.html" target="_blank" rel="noopener"><strong>GraphCL</strong></a> was accepted at ICML 2025.</p></li>
+      <li><time datetime="2025-04">2025.04</time><p><a href="https://doi.org/10.24963/ijcai.2025/155" target="_blank" rel="noopener"><strong>ESBN</strong></a> was accepted at IJCAI 2025.</p></li>
+      <li><time datetime="2025-03">2025.03</time><p><a href="https://doi.org/10.1093/bioinformatics/btaf229" target="_blank" rel="noopener"><strong>MutBERT</strong></a> was accepted by the ISMB Proceedings track.</p></li>
+      <li><time datetime="2024-08">2024.08</time><p>I started my Ph.D. study at HKUST (Guangzhou).</p></li>
+    </ul>
   </div>
+  <p class="scroll-hint">Scroll for earlier updates.</p>
 </section>
 
 {% include career-experience.html %}
 
-{% include selected-work.html %}
-
-<section class="cv-section" id="research" aria-labelledby="research-title">
-  <div class="cv-heading"><h2 id="research-title">Research &amp; Expertise</h2><span>From agent systems to scientific evaluation</span></div>
-  <div class="expertise-grid">
-    <article class="expertise-card">
-      <p class="expertise-card__label">Build</p>
-      <h3>Agent systems</h3>
-      <p>Multi-agent collaboration, specialist tool use, workflow planning, execution debugging, and result verification.</p>
-    </article>
-    <article class="expertise-card">
-      <p class="expertise-card__label">Evaluate</p>
-      <h3>Evaluation &amp; post-training</h3>
-      <p>Scientific benchmark datasets, biological sequence evaluation, and contributions to RL post-training at ByteDance AIDP.</p>
-    </article>
-    <article class="expertise-card">
-      <p class="expertise-card__label">Apply</p>
-      <h3>AI for Science</h3>
-      <p>Bioinformatics workflows, population genetics, biological foundation models, and spatial multi-omics integration.</p>
-    </article>
-  </div>
-  <p class="expertise-note">My research background also includes <strong>domain adaptation, domain generalization, test-time learning, and medical vision</strong>.</p>
-</section>
-
-<section class="cv-section" id="news" aria-labelledby="news-title">
-  <div class="cv-heading">
-    <h2 id="news-title">Latest Updates</h2><span>Research milestones &amp; releases</span>
-  </div>
-  <article class="featured-news" aria-labelledby="biomaster-cover-title">
-    <div class="featured-news__eyebrow"><span>Cover Article · Cell Press</span><time datetime="2026-08">August 2026</time></div>
-    <h3 id="biomaster-cover-title">BioMaster on the cover of <em>Patterns</em></h3>
-    <p><strong class="text-accent">BioMaster 2.0</strong> has been rebuilt on <strong>OpenCode</strong> for extensible bioinformatics workflow planning, execution, debugging, and checking.</p>
-    <div class="featured-news__links">
-      <a href="https://ai4nucleome.github.io/BioMaster/" target="_blank" rel="noopener">Explore BioMaster 2.0</a>
-      <a href="https://doi.org/10.1016/j.patter.2026.101611" target="_blank" rel="noopener">Read the Paper</a>
-      <a href="https://github.com/ai4nucleome/BioMaster" target="_blank" rel="noopener">View Code</a>
-    </div>
-  </article>
-  <div class="scroll-window news-window" tabindex="0" aria-label="News updates; scroll to read older items">
-    <ul class="news-list">
-      <li class="news-list__featured"><time datetime="2026-11-20">2026.11:</time><p><span aria-hidden="true">🎉🎉</span> My <strong class="text-accent">first-author</strong> paper <a href="https://doi.org/10.1093/bioinformatics/btag871" target="_blank" rel="noopener"><strong>SPAMO</strong></a> was accepted by <strong class="text-accent">Bioinformatics</strong> <a class="ccf-badge ccf-badge--a" href="{{ site.ccf_directory.url }}#page=67" target="_blank" rel="noopener" title="Bioinformatics: CCF A — {{ site.ccf_directory.year }} directory, edition {{ site.ccf_directory.edition }}">CCF A</a> on <strong>20 Nov 2026</strong>!</p></li>
-      <li class="news-list__featured"><time datetime="2026-11">2026.11:</time><p><span aria-hidden="true">🎉</span> I joined <strong class="text-accent">ByteDance’s AIDP (AI Data &amp; Security)</strong> team, developing agents to build <strong>AI for Science benchmark datasets</strong> and contributing to <strong>RL post-training</strong>.</p></li>
-      <li class="news-list__featured"><time datetime="2026-08">2026.08:</time><p><span aria-hidden="true">🎊🎊</span> <a href="https://ai4nucleome.github.io/BioMaster/" target="_blank" rel="noopener"><strong>BioMaster 2.0</strong></a>, an extensive OpenCode-based refactor, is now online.</p></li>
-      <li><time datetime="2026-07">2026.07:</time><p><span aria-hidden="true">🎉🎉</span> <a href="https://doi.org/10.1016/j.patter.2026.101611" target="_blank" rel="noopener"><strong>BioMaster</strong></a> was published in <em>Patterns</em>, a <strong>Cell Press</strong> journal.</p></li>
-      <li><time datetime="2026-04">2026.04:</time><p><span aria-hidden="true">🎉🎉</span> <a href="https://doi.org/10.18653/v1/2026.acl-long.1655" target="_blank" rel="noopener"><strong>GenomeQA</strong></a> and <a href="https://doi.org/10.18653/v1/2026.findings-acl.1432" target="_blank" rel="noopener"><strong>PhageBench</strong></a> appeared at ACL 2026.</p></li>
-      <li><time datetime="2026-04">2026.04:</time><p><span aria-hidden="true">🚀🚀</span> We released <a href="https://doi.org/10.64898/2026.03.02.709209" target="_blank" rel="noopener"><strong>PopGenAgent</strong></a> for population genetics analyses.</p></li>
-      <li><time datetime="2025-05">2025.05:</time><p><span aria-hidden="true">🎉🎉</span> <a href="https://proceedings.mlr.press/v267/wang25cq.html" target="_blank" rel="noopener"><strong>GraphCL</strong></a> was accepted at ICML 2025.</p></li>
-      <li><time datetime="2025-04">2025.04:</time><p><span aria-hidden="true">🎉🎉</span> <a href="https://doi.org/10.24963/ijcai.2025/155" target="_blank" rel="noopener"><strong>ESBN</strong></a> was accepted at IJCAI 2025.</p></li>
-      <li><time datetime="2025-03">2025.03:</time><p><span aria-hidden="true">🎉🎉</span> <a href="https://doi.org/10.1093/bioinformatics/btaf229" target="_blank" rel="noopener"><strong>MutBERT</strong></a> was accepted by the ISMB Proceedings track.</p></li>
-      <li><time datetime="2024-08">2024.08:</time><p><span aria-hidden="true">📣📣</span> I started my Ph.D. study at HKUST (Guangzhou).</p></li>
-    </ul>
-  </div>
-  <p class="scroll-hint" aria-hidden="true">↕ Scrollable</p>
-</section>
-
+<span class="anchor" id="selected-work"></span>
 <section class="cv-section" id="publications" aria-labelledby="publications-title">
-  <div class="cv-heading cv-heading--publications">
-    <div>
-      <h2 id="publications-title">Publications</h2>
-      <p><sup>*</sup> Equal contribution · <sup>‡</sup> Student first author · <sup>✉</sup> Corresponding author · My name is shown in bold.</p>
-    </div>
+  <div class="cv-heading">
+    <h2 id="publications-title">Publications</h2>
     <a href="https://scholar.google.com/citations?user=77x1NdQAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
   </div>
-
-  <details class="publication-archive">
-    <summary><span>Browse all {{ site.data.publications.size }} publications</span><span>Grouped by research area</span></summary>
-    <p class="publication-ranking-note">Venue rankings follow the <a href="{{ site.ccf_directory.url }}" target="_blank" rel="noopener">CCF {{ site.ccf_directory.year }} directory (edition {{ site.ccf_directory.edition }})</a>, not the year of publication. Unlisted venues and Findings are not labeled.</p>
+  <p class="publication-legend"><sup>*</sup> Equal contribution · <sup>‡</sup> Student first author · <sup>✉</sup> Corresponding author · My name is shown in bold.</p>
+  <p class="publication-ranking-note">Venue rankings follow the <a href="{{ site.ccf_directory.url }}" target="_blank" rel="noopener">CCF {{ site.ccf_directory.year }} directory (edition {{ site.ccf_directory.edition }})</a>, not the year of publication. Unlisted venues and Findings are not labeled.</p>
 
   <h3 class="publication-group-title"><span>Agentic Systems</span><span class="publication-group-count">{{ agent_papers.size }}</span></h3>
-  <div class="scroll-window publication-list publication-list--scroll" tabindex="0" aria-label="Agentic Systems publications">
+  <div class="publication-list" aria-label="Agentic Systems publications">
     {% for paper in agent_papers %}
-    <article class="publication-entry">
-      <a class="publication-entry__thumb" href="{{ paper.url }}" target="_blank" rel="noopener" aria-label="Open {{ paper.title }}">
-        {% if paper.image %}<img{% if paper.image_fit == "contain" %} class="publication-entry__image--contain"{% endif %} src="{{ paper.image }}" alt="{% if paper.image_alt %}{{ paper.image_alt }}{% else %}Figure for {{ paper.title }}{% endif %}" loading="lazy" decoding="async">{% else %}<span>{{ paper.venue }}</span>{% endif %}
-      </a>
-      <div class="publication-entry__content">
-        {% include publication-meta.html %}
-        <h4><a href="{{ paper.url }}" target="_blank" rel="noopener">{{ paper.title }}</a></h4>
-        <p class="publication-entry__authors">{{ paper.authors | replace: "Houcheng Su", "<strong>Houcheng Su</strong>" }}</p>
-        <div class="publication-entry__links"><a href="{{ paper.url }}" target="_blank" rel="noopener">Paper</a>{% if paper.project %}<a href="{{ paper.project }}" target="_blank" rel="noopener">Project</a>{% endif %}{% if paper.code %}<a href="{{ paper.code }}" target="_blank" rel="noopener">Code</a>{% endif %}</div>
-      </div>
-    </article>
+    {% include publication-entry.html %}
     {% endfor %}
   </div>
 
   <h3 class="publication-group-title"><span>AI for Science</span><span class="publication-group-count">{{ science_papers.size }}</span></h3>
-  <div class="scroll-window publication-list publication-list--scroll" tabindex="0" aria-label="AI for Science publications">
+  <div class="publication-list" aria-label="AI for Science publications">
     {% for paper in science_papers %}
-    <article class="publication-entry">
-      <a class="publication-entry__thumb" href="{{ paper.url }}" target="_blank" rel="noopener" aria-label="Open {{ paper.title }}">
-        {% if paper.image %}<img{% if paper.image_fit == "contain" %} class="publication-entry__image--contain"{% endif %} src="{{ paper.image }}" alt="{% if paper.image_alt %}{{ paper.image_alt }}{% else %}Figure for {{ paper.title }}{% endif %}" loading="lazy" decoding="async">{% else %}<span>{{ paper.venue }}</span>{% endif %}
-      </a>
-      <div class="publication-entry__content">
-        {% include publication-meta.html %}
-        <h4><a href="{{ paper.url }}" target="_blank" rel="noopener">{{ paper.title }}</a></h4>
-        <p class="publication-entry__authors">{{ paper.authors | replace: "Houcheng Su", "<strong>Houcheng Su</strong>" }}</p>
-        <div class="publication-entry__links"><a href="{{ paper.url }}" target="_blank" rel="noopener">Paper</a>{% if paper.project %}<a href="{{ paper.project }}" target="_blank" rel="noopener">Project</a>{% endif %}{% if paper.code %}<a href="{{ paper.code }}" target="_blank" rel="noopener">Code</a>{% endif %}</div>
-      </div>
-    </article>
+    {% include publication-entry.html %}
     {% endfor %}
   </div>
 
   <h3 class="publication-group-title"><span>Reliable Machine Learning</span><span class="publication-group-count">{{ learning_papers.size }}</span></h3>
-  <div class="scroll-window publication-list publication-list--scroll" tabindex="0" aria-label="Reliable Machine Learning publications">
+  <div class="publication-list" aria-label="Reliable Machine Learning publications">
     {% for paper in learning_papers %}
-    <article class="publication-entry">
-      <a class="publication-entry__thumb" href="{{ paper.url }}" target="_blank" rel="noopener" aria-label="Open {{ paper.title }}">
-        {% if paper.image %}<img{% if paper.image_fit == "contain" %} class="publication-entry__image--contain"{% endif %} src="{{ paper.image }}" alt="{% if paper.image_alt %}{{ paper.image_alt }}{% else %}Figure for {{ paper.title }}{% endif %}" loading="lazy" decoding="async">{% else %}<span>{{ paper.venue }}</span>{% endif %}
-      </a>
-      <div class="publication-entry__content">
-        {% include publication-meta.html %}
-        <h4><a href="{{ paper.url }}" target="_blank" rel="noopener">{{ paper.title }}</a></h4>
-        <p class="publication-entry__authors">{{ paper.authors | replace: "Houcheng Su", "<strong>Houcheng Su</strong>" }}</p>
-        <div class="publication-entry__links"><a href="{{ paper.url }}" target="_blank" rel="noopener">Paper</a>{% if paper.project %}<a href="{{ paper.project }}" target="_blank" rel="noopener">Project</a>{% endif %}{% if paper.code %}<a href="{{ paper.code }}" target="_blank" rel="noopener">Code</a>{% endif %}</div>
-      </div>
-    </article>
+    {% include publication-entry.html %}
     {% endfor %}
   </div>
-  </details>
 </section>
 
 <section class="cv-section" id="education" aria-labelledby="education-title">
@@ -223,14 +144,8 @@ redirect_from:
 </section>
 
 <section class="cv-section contact-section" id="contact" aria-labelledby="contact-title">
-  <p class="career-eyebrow">Let’s connect</p>
-  <h2 id="contact-title">Working on agents or scientific AI?</h2>
-  <p>I welcome conversations about <strong>Agent / LLM research roles</strong> and research collaborations. My expected Ph.D. graduation is <strong>June 2028</strong>.</p>
-  <div class="career-actions">
-    <a class="career-button career-button--primary" href="mailto:hsu638@connect.hkust-gz.edu.cn">Email me</a>
-    <a href="https://github.com/bamboosir920" target="_blank" rel="noopener">Explore my GitHub</a>
-  </div>
-  <p class="contact-address"><a href="mailto:hsu638@connect.hkust-gz.edu.cn">hsu638@connect.hkust-gz.edu.cn</a></p>
+  <h2 id="contact-title">Contact</h2>
+  <p>Email: <a href="mailto:hsu638@connect.hkust-gz.edu.cn">hsu638@connect.hkust-gz.edu.cn</a></p>
 </section>
 
 <footer class="cv-footer">

@@ -1,7 +1,5 @@
-{% if page.career_layout %}
-<script src="assets/js/career.js" defer></script>
-{% else %}
+{% unless page.academic_layout %}
 <script src="assets/js/main.min.js"></script>
-{% endif %}
+{% endunless %}
 
 {% include analytics.html %}

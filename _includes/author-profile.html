@@ -9,9 +9,8 @@
   <div class="profile__identity">
     <h1 class="profile__name" itemprop="name">{{ author.name }}</h1>
     <p class="profile__role">Ph.D. Candidate</p>
-    <p class="profile__focus">Agent &amp; LLM Research</p>
-    <p class="profile__graduation">Expected graduation · June 2028</p>
     <p class="profile__affiliation">Data Science and Analytics<br>HKUST (Guangzhou)</p>
+    <p class="profile__graduation">Expected graduation:<br>June 2028</p>
   </div>
 
   <ul class="profile__links">
@@ -23,9 +22,4 @@
     {% if author.orcid %}<li><a href="{{ author.orcid }}" target="_blank" rel="noopener"><i class="ai ai-orcid ai-fw" aria-hidden="true"></i> ORCID</a></li>{% endif %}
   </ul>
 
-  <div class="profile__topics" aria-label="Research interests">
-    <span>AI Agents</span>
-    <span>LLM Evaluation</span>
-    <span>AI for Science</span>
-  </div>
 </aside>
