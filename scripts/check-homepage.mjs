@@ -45,7 +45,7 @@ assert(entries[2].includes('SPAMO') && entries[2].includes('First author · Acce
 assert(html.includes('August 2026 cover article'));
 assert(html.includes('Cell Press') && html.includes('OpenCode'));
 assert(html.includes('Equal contribution') && html.includes('Student first author') && html.includes('Corresponding author'));
-assert.equal((html.match(/class="education-card"/g) || []).length, 3, 'All degrees remain');
+assert.equal((html.match(/class="education-card(?:\s[^"]*)?"/g) || []).length, 3, 'All degrees remain');
 assert.equal((html.match(/<li><time datetime="202[4567]">/g) || []).length, 12, 'All conference review entries remain');
 assert(html.includes('Frontiers of Computer Science') && html.includes('The Journal of Supercomputing'));
 
@@ -65,4 +65,7 @@ assert(html.includes('class="scholar-stats"') && html.includes('data-metric="cit
 assert(html.includes('data-metric="hindex">11</dd>') && html.includes('Updated <time'));
 assert(html.includes('/assets/js/scholar-stats.js') && html.includes('/assets/js/academic.js'));
 assert(css.includes('prefers-reduced-motion') && css.includes('aria-current'));
+assert(html.includes('class="contribution-snake"') && html.includes('Pause animation'));
+assert(html.includes('github-contributions/github-contribution-grid-snake.svg'));
+assert(html.includes('education-card--hkust') && css.includes('background:#036'));
 console.log(`PASS: ${paperCount} visible illustrated publications, author roles, metadata, education, reviewing, section order, anchors and local assets.`);

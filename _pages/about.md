@@ -22,6 +22,7 @@ redirect_from:
   <p>Since November 2026, I have been part of <a href="#experience"><strong>ByteDance’s AIDP (AI Data &amp; Security)</strong></a> team, developing agents for AI for Science benchmark data and contributing to <strong>RL post-training</strong>.</p>
   <p class="research-note" id="research"><strong>Research background:</strong> My earlier work spans domain adaptation, domain generalization, test-time learning, and medical vision.</p>
   <p class="collaboration-note">I welcome discussions about <strong>Agent / LLM research roles</strong> and research collaborations. Feel free to <a href="mailto:hsu638@connect.hkust-gz.edu.cn">email me</a>.</p>
+  {% include contribution-snake.html %}
 </section>
 
 <section class="cv-section" id="news" aria-labelledby="news-title">
@@ -80,7 +81,7 @@ redirect_from:
 <section class="cv-section" id="education" aria-labelledby="education-title">
   <div class="cv-heading"><h2 id="education-title">Education</h2></div>
   <div class="education-list">
-    <article class="education-card">
+    <article class="education-card education-card--hkust">
       <div class="education-card__content">
         <div class="education-card__topline"><span>Doctoral</span><time>2024.08 — 2028.06</time></div>
         <h3>Ph.D. in Data Science and Analytics</h3>

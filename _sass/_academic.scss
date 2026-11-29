@@ -239,6 +239,16 @@ a:focus-visible,
 .page__content .research-note { font-size: 1rem; }
 .page__content .collaboration-note { margin-bottom: 0; font-size: 1rem; }
 
+.page__content .contribution-snake { display: block; margin: 1.15rem 0 0; }
+.contribution-snake__caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; margin-bottom: 0.35rem; font-family: var(--cv-font); font-size: 0.875rem; font-style: normal; }
+.page__content .contribution-snake__caption a { color: var(--cv-muted); }
+.contribution-snake__toggle { margin: 0; padding: 0.15rem 0; border: 0; border-radius: 0; background: transparent; color: var(--cv-muted); font: inherit; cursor: pointer; }
+.contribution-snake__toggle:hover { color: var(--cv-blue); text-decoration: underline; }
+.contribution-snake__toggle:focus-visible { outline: 2px solid var(--cv-blue); outline-offset: 4px; }
+.contribution-snake__canvas { width: 100%; min-height: 1px; }
+.page__content .contribution-snake img { display: block; width: 100%; height: auto; margin: 0; border: 0; box-shadow: none; }
+.contribution-snake[hidden], .contribution-snake [hidden] { display: none !important; }
+
 .scroll-window {
   overflow-y: auto;
   scrollbar-color: #c9cdd2 transparent;
@@ -395,6 +405,8 @@ a:focus-visible,
 .education-card li { margin: 0.1rem 0; font-size: 0.9375rem; }
 .education-card__logo { display: block; width: 100px; height: 90px; }
 .education-card__logo img { display: block; width: 100%; height: 100%; margin: 0; object-fit: contain; }
+.education-card--hkust { grid-template-columns: minmax(0, 1fr) 190px; }
+.education-card__logo--hkust { width: 190px; height: 72px; padding: 12px; border-radius: 3px; background: #003366; }
 
 .review-list { margin: 0; padding-left: 1.15rem; }
 .review-list li { display: list-item; margin: 0.3rem 0; font-size: 1rem; line-height: 1.6; }
@@ -490,11 +502,15 @@ a:focus-visible,
   .publication-entry__thumb { width: 100%; max-width: 320px; height: 160px; }
   .education-card { grid-template-columns: minmax(0, 1fr) 64px; gap: 0.75rem; }
   .education-card__logo { width: 64px; height: 64px; }
+  .education-card--hkust { grid-template-columns: minmax(0, 1fr); }
+  .education-card__logo--hkust { grid-row: 1; width: 190px; height: 72px; }
 }
 
 @media print {
   html { font-size: 11pt; }
   .masthead, .skip-link, .scroll-hint { display: none !important; }
+  .contribution-snake { display: none !important; }
+  .education-card__logo--hkust { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   #main { display: block; width: 100%; max-width: none; margin: 0; padding: 0; }
   .sidebar.sticky { position: static; }
   .sidebar { margin-bottom: 1.5rem; }
