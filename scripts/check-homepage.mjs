@@ -31,10 +31,13 @@ assert.equal(entries.length, paperCount, 'Each publication appears exactly once'
 for (const entry of entries) {
   assert(entry.includes('<img '), 'Every paper retains its figure');
   assert(entry.includes('<strong>Houcheng Su</strong>'), 'Author name stays bold');
-  assert(entry.includes('>Paper</a>'), 'Every paper has its paper link');
+  assert(entry.includes('>Paper</span></a>'), 'Every paper has its paper link');
+  assert(entry.indexOf('publication-entry__venue-line') < entry.indexOf('<h4>'), 'Venue is placed above the title');
+  assert(entry.includes('data-publication-figure'), 'Every illustration can be opened');
 }
+const withoutSuperscripts = html.replace(/<sup\b[^>]*>|<\/sup>/g, '');
 for (const match of data.matchAll(/^  authors: "(.*)"$/gm)) {
-  assert(html.includes(match[1].replace('Houcheng Su', '<strong>Houcheng Su</strong>')), 'Full author list and contribution markers preserved');
+  assert(withoutSuperscripts.includes(match[1].replace('Houcheng Su', '<strong>Houcheng Su</strong>')), 'Full author list and contribution markers preserved');
 }
 for (const match of data.matchAll(/^  url: "(.*)"$/gm)) {
   assert(html.includes(`href="${match[1]}"`), 'Paper URL preserved');
@@ -68,4 +71,6 @@ assert(css.includes('prefers-reduced-motion') && css.includes('aria-current'));
 assert(html.includes('class="contribution-snake"') && html.includes('Pause animation'));
 assert(html.includes('github-contributions/github-contribution-grid-snake.svg'));
 assert(html.includes('education-card--hkust') && css.includes('background:#036'));
+assert(html.includes('<dialog class="publication-figure-dialog"') && html.includes('method="dialog"'));
+assert(html.includes('/assets/js/publication-figures.js'));
 console.log(`PASS: ${paperCount} visible illustrated publications, author roles, metadata, education, reviewing, section order, anchors and local assets.`);

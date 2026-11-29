@@ -1,12 +1,23 @@
 <article class="publication-entry">
-  <a class="publication-entry__thumb" href="{{ paper.url }}" target="_blank" rel="noopener" aria-label="Open {{ paper.title | escape }}">
+  <a class="publication-entry__thumb" href="{{ paper.image }}" target="_blank" rel="noopener" data-publication-figure aria-label="View figure: {{ paper.title | escape }}">
     <img src="{{ paper.image }}" alt="{{ paper.image_alt | default: paper.title | escape }}" loading="lazy" decoding="async">
+    <span class="publication-entry__zoom" aria-hidden="true"><i class="fas fa-search-plus"></i></span>
   </a>
   <div class="publication-entry__content">
-    <h4><a href="{{ paper.url }}" target="_blank" rel="noopener">{{ paper.title }}</a></h4>
-    <p class="publication-entry__authors">{{ paper.authors | replace: "Houcheng Su", "<strong>Houcheng Su</strong>" }}</p>
+    <div class="publication-entry__venue-line">
+      <span class="publication-entry__venue">{{ paper.venue }}</span>
+      <span class="publication-entry__year">{{ paper.year }}</span>
+      {% if paper.recognition == "Preprint" %}<span class="publication-entry__status">Preprint</span>{% endif %}
+    </div>
+    <h4><a href="{{ paper.url }}" target="_blank" rel="noopener">{{ paper.title | escape }}</a></h4>
+    <p class="publication-entry__authors">{{ paper.authors | escape | replace: "Houcheng Su", "<strong>Houcheng Su</strong>" | replace: "*", "<sup title='Equal contribution'>*</sup>" | replace: "‡", "<sup title='Student first author'>‡</sup>" | replace: "✉", "<sup title='Corresponding author'>✉</sup>" }}</p>
     {% include publication-meta.html %}
+    {% if paper.highlight %}<p class="publication-entry__highlight">{{ paper.highlight }}</p>{% endif %}
     {% if paper.summary %}<p class="publication-entry__summary">{{ paper.summary }}</p>{% endif %}
-    <div class="publication-entry__links"><a href="{{ paper.url }}" target="_blank" rel="noopener">Paper</a>{% if paper.project %}<a href="{{ paper.project }}" target="_blank" rel="noopener">Project</a>{% endif %}{% if paper.code %}<a href="{{ paper.code }}" target="_blank" rel="noopener">Code</a>{% endif %}</div>
+    <div class="publication-entry__links">
+      <a href="{{ paper.url }}" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i><span>Paper</span></a>
+      {% if paper.code %}<a href="{{ paper.code }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>Code</span></a>{% endif %}
+      {% if paper.project %}<a href="{{ paper.project }}" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i><span>Project</span></a>{% endif %}
+    </div>
   </div>
 </article>
