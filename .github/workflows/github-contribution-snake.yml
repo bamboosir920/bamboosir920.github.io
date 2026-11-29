@@ -1,0 +1,43 @@
+name: Update GitHub contribution snake
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 8 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/github-contribution-snake.yml'
+      - 'scripts/prepare-contribution-snake.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-contribution-snake
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Generate snake from public GitHub contributions
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        with:
+          github_user_name: bamboosir920
+          outputs: |
+            dist/github-contribution-grid-snake.svg?color_snake=%23245b8d&color_dots=%23edf0f3,%23c6dced,%2394bddb,%235a95c1,%23245b8d
+      - name: Prepare reduced-motion and static versions
+        run: python3 scripts/prepare-contribution-snake.py dist/github-contribution-grid-snake.svg dist/github-contribution-grid.svg
+      - name: Publish contribution images without rewriting history
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: >-
+          python3 google_scholar_crawler/publish.py dist
+          --branch refs/heads/github-contributions
+          --files github-contribution-grid-snake.svg github-contribution-grid.svg
